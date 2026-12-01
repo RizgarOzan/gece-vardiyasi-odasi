@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kurucu demo — Gece Vardiyası Odası</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust"><a class="marka" href="index.html">Gece Vardiyası Odası</a><a href="fiyat.html">Fiyat</a></header>
+<p class="etiket" role="note" style="margin:0;padding:.5rem 1rem;background:#fff4d6;color:#4a3800">DEMO: giriş, üyelik ve bekleme listesi kaydı bu statik sayfada kapalı. Kurucu tarayıcında çalışır, veri gönderilmez.</p><main>
+<h1>Oda</h1>
+<h2>Asistan Kurucu</h2>
+<p class="lead">Rolü, kuralları ve gece rutinini yaz; <code>ROLE.md</code> ve <code>rutin.yaml</code> tarayıcında üretilir. Hiçbir şey sunucuya gitmez.</p>
+<form id="kf" novalidate>
+<label for="ad">Asistan adı</label><input id="ad" type="text" maxlength="60" required>
+<label for="gorev">Görev (tek cümle)</label><input id="gorev" type="text" maxlength="300" required>
+<label for="kurallar">Kurallar (her satıra bir kural)</label><textarea id="kurallar" rows="4"></textarea>
+<label for="cikti">Çıktı biçimi</label><input id="cikti" type="text" maxlength="300" value="SONUÇ / KANIT / SONRAKİ ADIM">
+<label for="saat">Gece rutini saati (SS:DD)</label><input id="saat" type="text" inputmode="numeric" maxlength="5" value="02:30" required>
+<fieldset><legend>Günler</legend><span id="gl"></span></fieldset>
+<label for="adimlar">Rutin adımları (her satıra bir adım)</label><textarea id="adimlar" rows="4" required></textarea>
+<button class="dugme" type="submit">Üret</button>
+<p id="kh" role="alert" class="hata"></p>
+</form>
+<section id="sonuc" hidden>
+<h2>Klasör iskeleti</h2><pre id="isk"></pre>
+<h2>ROLE.md</h2><pre id="role"></pre><a class="dugme" id="ir" href="#">ROLE.md indir</a>
+<h2>rutin.yaml</h2><pre id="yml"></pre><a class="dugme" id="iy" href="#">rutin.yaml indir</a>
+</section>
+</main>
+<script src="kurucu.js"></script>
+<script>
+(function(){
+var N={pzt:'Pzt',sal:'Sal',car:'Çar',per:'Per',cum:'Cum',cmt:'Cmt',paz:'Paz'},gl=document.getElementById('gl');
+Kurucu.GUNLER.forEach(function(g){var l=document.createElement('label');l.className='ic';l.innerHTML='<input type="checkbox" value="'+g+'"'+(g!=='cmt'&&g!=='paz'?' checked':'')+'> '+N[g];gl.appendChild(l)});
+function v(i){return document.getElementById(i).value}
+function indir(a,ad,t){a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=ad}
+document.getElementById('kf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var r=Kurucu.uret({ad:v('ad'),gorev:v('gorev'),kurallar:v('kurallar'),cikti:v('cikti'),saat:v('saat'),adimlar:v('adimlar'),
+  gunler:[].map.call(gl.querySelectorAll('input:checked'),function(x){return x.value})});
+ var h=document.getElementById('kh'),s=document.getElementById('sonuc');
+ if(r.hata){h.textContent=r.hata.join(' · ');s.hidden=true;return}
+ h.textContent='';s.hidden=false;
+ document.getElementById('isk').textContent=r.iskelet.join('\n');
+ document.getElementById('role').textContent=r.dosyalar['ROLE.md'];
+ document.getElementById('yml').textContent=r.dosyalar['rutin.yaml'];
+ indir(document.getElementById('ir'),'ROLE.md',r.dosyalar['ROLE.md']);
+ indir(document.getElementById('iy'),'rutin.yaml',r.dosyalar['rutin.yaml']);
+ s.scrollIntoView({block:'start'});
+});})();
+</script>
+</body>
+</html>
