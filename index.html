@@ -9,8 +9,8 @@
 </head>
 <body>
 <header class="ust"><a class="marka" href="index.html">Gece Vardiyası Odası</a>
-<nav aria-label="Ana"><a href="#adimlar">Nasıl çalışır</a><a href="#liste">Bekleme listesi</a><a href="fiyat.html">Fiyat</a><a href="kurucu.html">Kurucu demo</a></nav></header>
-<p class="etiket" role="note" style="margin:0;padding:.5rem 1rem;background:#fff4d6;color:#4a3800">DEMO: giriş ve üyelik bu statik sayfada kapalı; yalnız bekleme listesi e-postası kaydedilir. Kurucu tarayıcında çalışır, veri göndermez.</p><main>
+<nav aria-label="Ana"><a href="#adimlar">Nasıl çalışır</a><a href="fiyat.html">Fiyat</a><a href="kurucu.html">Kurucu demo</a></nav></header>
+<p class="etiket" role="note" style="margin:0;padding:.5rem 1rem;background:#fff4d6;color:#4a3800">DEMO: giriş ve üyelik bu statik sayfada kapalı; bekleme listesi GitHub kaydıyla. Kurucu tarayıcında çalışır, veri gönderilmez.</p><main>
 <section class="hero">
 <p class="etiket">Statik demo</p>
 <h1>Kişisel AI asistanını kur. Kurallarını kaybetme.</h1>
@@ -25,33 +25,11 @@
 <li><b>İndir.</b> Dosyalar sende kalır; kendi araçlarında kullanırsın.</li>
 </ol>
 </section>
-<section id="liste" aria-labelledby="l-b">
-<h2 id="l-b">Bekleme listesi</h2>
-<p>Açılışta e-postana tek mesaj gelir. Başka amaçla kullanılmaz. Kayıt, hesap gerektirmeyen bir üçüncü taraf toplama adresine gider (gizlilik sayfasına bak).</p>
-<form id="f" novalidate>
-<label for="e">E-posta</label>
-<input id="e" name="email" type="email" autocomplete="email" required placeholder="ad@ornek.com">
-<input class="bal" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="dugme" type="submit">Listeye yazıl</button>
-<p id="d" role="status" aria-live="polite"></p>
-</form>
-</section>
+<section id="liste"><h2>Dene</h2><p>Kurucuyu giriş olmadan dene. Üyelik açılınca haber almak için GitHub hesabınla kısa bir kayıt aç (herkese açık; e-posta yazma).</p><a class="dugme" href="kurucu.html">Kurucu demoyu aç</a> <a class="dugme" href="https://github.com/RizgarOzan/gece-vardiyasi-odasi/issues/new?title=Bekleme+listesi&amp;body=Plan%3A+%C3%9Cye+(7+%24%2Fay)%0ANe+i%C3%A7in+kullan%C4%B1rd%C4%B1n%3F+" rel="noopener">Beni listeye yaz (GitHub)</a></section>
 <section aria-labelledby="s-b">
 <h2 id="s-b">Açıklama</h2>
 <p>Bu sayfadaki metinler yapay zekâ yardımıyla hazırlandı ve insan tarafından gözden geçirilir. Ürün henüz yayında değil; fiyat ve ödeme yok. Gelir vaadi yoktur.</p>
 </section>
 </main>
 <footer><a href="gizlilik.html">Gizlilik</a></footer>
-<script>
-const f=document.getElementById('f'),d=document.getElementById('d'),K='bekleme-gonderilen',EP='https://webhook.site/db1ca6cc-6023-4c1e-9cc7-d389dbe069aa';
-f.addEventListener('submit',async e=>{e.preventDefault();d.textContent='';
-const e1=f.email.value.trim().toLowerCase();
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e1)){d.textContent='Geçerli bir e-posta yaz.';return}
-if(f.web.value){d.textContent='Kaydedildi.';return}
-let g=[];try{g=JSON.parse(localStorage.getItem(K)||'[]')}catch{}
-if(g.includes(e1)){d.textContent='Zaten listedesin.';return}
-try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:e1,zaman:new Date().toISOString(),kaynak:'pages-demo'})});
-if(!r.ok)throw 0;g.push(e1);try{localStorage.setItem(K,JSON.stringify(g))}catch{}d.textContent='Kaydedildi.'}
-catch{d.textContent='Şu an kaydedilemedi, sonra dene.'}});
-</script>
 </body></html>
